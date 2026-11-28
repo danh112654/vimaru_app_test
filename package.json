@@ -1,0 +1,1 @@
+{ "name": "vimaru-tro-ly-sinh-vien", "version": "1.0.0", "private": true, "engines": { "node": ">=22.5" }, "scripts": { "start": "node server.js" }, "dependencies": { "pg": "8.13.1" } }
