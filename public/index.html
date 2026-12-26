@@ -4,17 +4,17 @@
 <style>
 /* Bố cục: nền tối làm chính. Sinh viên: một cột như điện thoại, thanh điều hướng đáy. Cán bộ: menu trái + vùng làm việc. */
 :root{
-  --bg:#0D1520;--card:#162132;--card2:#1E2E44;--line:#26364C;--fg:#E6EEF8;--muted:#94A6BC;
-  --brand:#1F5AA6;--brand-fg:#fff;--teal:#52D3DD;--teal-btn:#0E7C86;--teal-bg:#123A40;
+  --bg:#0A1A22;--card:#102632;--card2:#17323F;--line:#234556;--fg:#E4F1F7;--muted:#93AEBB;
+  --brand:#71B8D6;--brand-fg:#08222F;--teal:#8FD0EA;--teal-btn:#2A7899;--teal-bg:#143545;
   --ai-bg:#2B2650;--ai-fg:#D3C9FA;--warn-bg:#352B12;--warn-fg:#F5C77E;--bad-bg:#3B1A1F;--bad-fg:#FFB3BB;--ok-fg:#7BE0A4;
   --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg:#F4F7FB;--card:#fff;--card2:#EAF2FA;--line:#DCE5F0;--fg:#0F1F33;--muted:#55657A;
-  --brand:#0B2E59;--teal:#0A5F67;--teal-bg:#E3F4F5;--ai-bg:#EDE9FB;--ai-fg:#4B3A9A;
+  --bg:#F1F8FB;--card:#fff;--card2:#E3F1F8;--line:#CFE3EE;--fg:#0E2430;--muted:#4F6672;
+  --brand:#71B8D6;--brand-fg:#0A2A3B;--teal:#226F8F;--teal-btn:#2A7899;--teal-bg:#DDEFF7;--ai-bg:#EDE9FB;--ai-fg:#4B3A9A;
   --warn-bg:#FFF1E0;--warn-fg:#8A4B00;--bad-bg:#FDE8EA;--bad-fg:#9B1C2E;--ok-fg:#1B6B3F;color-scheme:light}}
 :root[data-theme="light"]{
-  --bg:#F4F7FB;--card:#fff;--card2:#EAF2FA;--line:#DCE5F0;--fg:#0F1F33;--muted:#55657A;
-  --brand:#0B2E59;--teal:#0A5F67;--teal-bg:#E3F4F5;--ai-bg:#EDE9FB;--ai-fg:#4B3A9A;
+  --bg:#F1F8FB;--card:#fff;--card2:#E3F1F8;--line:#CFE3EE;--fg:#0E2430;--muted:#4F6672;
+  --brand:#71B8D6;--brand-fg:#0A2A3B;--teal:#226F8F;--teal-btn:#2A7899;--teal-bg:#DDEFF7;--ai-bg:#EDE9FB;--ai-fg:#4B3A9A;
   --warn-bg:#FFF1E0;--warn-fg:#8A4B00;--bad-bg:#FDE8EA;--bad-fg:#9B1C2E;--ok-fg:#1B6B3F;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -56,12 +56,16 @@ button.chip[aria-pressed=true]{background:var(--teal-btn);color:#fff}
 .login-brand h1{font-size:30px}
 .login-form{flex:1 1 380px;display:flex;align-items:center;justify-content:center;padding:32px max(16px,env(safe-area-inset-left,0px))}
 .login-card{width:100%;max-width:400px}
-.logo{width:48px;height:48px;border-radius:13px;background:#0E7C86;display:flex;align-items:center;justify-content:center}
+.lc{justify-content:center}.lc-in{width:100%;max-width:460px;margin:0 auto;padding:36px max(16px,env(safe-area-inset-left,0px)) 28px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.lc-in .login-card{max-width:none}
+.lc-head{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.lc-head h1{font-size:22px;line-height:1.25}
+.lc-logo{width:96px;height:96px;border-radius:50%;background:#fff;border:3px solid #71B8D6;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#2A7899;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.lc-logo img{width:100%;height:100%;object-fit:contain}.lc-logo .ic{width:50px;height:50px}
+.lc-foot{color:var(--muted);text-align:center}
+.logo{width:48px;height:48px;border-radius:13px;background:var(--brand);color:var(--brand-fg);display:flex;align-items:center;justify-content:center}
 /* sinh viên: giao diện "sổ tay" ấm, menu dạng viên thuốc, trang chủ dạng khối */
-.sv{--bg:#0C1624;--card:#142235;--card2:#1B2D45;--line:#263A55;--fg:#E6EEF8;--muted:#9AAEC6;--brand:#5B9BF0;--brand-fg:#06172E;--teal:#8DBBFA;--teal-bg:#17304F;--teal-btn:#1F5AA6;--ai-bg:#2B2650;--ai-fg:#D3C9FA;--warn-bg:#3A2A10;--warn-fg:#F7CB85;
-  background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .sv{--bg:#F3F6FB;--card:#fff;--card2:#E8EFF9;--line:#D5E0EF;--fg:#0F1F33;--muted:#55657A;--brand:#0B3C7D;--brand-fg:#fff;--teal:#0B4A9C;--teal-bg:#E1ECFB;--teal-btn:#0B3C7D;--ai-bg:#EDE9FB;--ai-fg:#4B3A9A;--warn-bg:#FFF1E0;--warn-fg:#8A4B00}}
-:root[data-theme="light"] .sv{--bg:#F3F6FB;--card:#fff;--card2:#E8EFF9;--line:#D5E0EF;--fg:#0F1F33;--muted:#55657A;--brand:#0B3C7D;--brand-fg:#fff;--teal:#0B4A9C;--teal-bg:#E1ECFB;--teal-btn:#0B3C7D;--ai-bg:#EDE9FB;--ai-fg:#4B3A9A;--warn-bg:#FFF1E0;--warn-fg:#8A4B00}
+.sv{background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
 .svh{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
 .svh-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(16px,env(safe-area-inset-left,0px))}
 .svh-brand{display:flex;align-items:center;gap:10px;font-size:16px;white-space:nowrap}
@@ -88,7 +92,7 @@ button.chip[aria-pressed=true]{background:var(--teal-btn);color:#fff}
   .svh-user{justify-self:end}
   .sv-main{padding-bottom:56px;padding-top:26px}
 }
-.hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 24px;background:linear-gradient(135deg,#0B2E59 0%,#134A8E 60%,#2A74CC 135%);color:#fff;display:flex;flex-direction:column;gap:16px}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 24px;background:linear-gradient(135deg,#2A7899 0%,#71B8D6 100%);color:#fff;display:flex;flex-direction:column;gap:16px}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.14)}
 .hero h1{font-size:30px;font-weight:800;line-height:1.15;position:relative}
 .hero .sub{opacity:.92;font-size:14px;position:relative}
@@ -133,12 +137,7 @@ button.chip[aria-pressed=true]{background:var(--teal-btn);color:#fff}
 .sv .card{border-radius:20px}
 .sv input[type=text],.sv textarea,.sv select{border-radius:14px}
 /* cán bộ */
-.cb{display:flex;flex-wrap:wrap;min-height:100vh}
-.cb-nav{flex:0 0 232px;background:#0B2E59;color:#fff;padding:22px 12px;display:flex;flex-direction:column;gap:6px}
-.cb-nav button{background:none;border:0;color:#D6E6F7;text-align:left;border-radius:10px;padding:11px 12px;min-height:44px;display:flex;gap:10px;align-items:center;font-size:14px}
-.cb-nav button[aria-current=page]{background:#0E7C86;color:#fff;font-weight:700}
-.cb-main{flex:1 1 560px;min-width:0;padding:26px max(16px,env(safe-area-inset-right,0px)) 40px 28px;display:flex;flex-direction:column;gap:18px}
-@media (max-width:820px){.cb-nav{flex:1 1 100%;flex-direction:row;overflow-x:auto;padding:10px max(12px,env(safe-area-inset-left,0px))}.cb-nav .brand{display:none}.cb-nav button{white-space:nowrap}.cb-main{padding:18px max(16px,env(safe-area-inset-right,0px))}}
+.sv-main.wide{max-width:1120px}
 .grid{display:grid;gap:14px}
 .g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
@@ -299,13 +298,10 @@ function logout(){try{window.__API('POST','/api/logout',{})}catch(e){}S.me=null;
 
 /* ---------- giao diện: đăng nhập ---------- */
 function viewLogin(){var err=S.ui.loginErr,reg=!!S.ui.reg;
-  var brand=reg
-   ?'<h1>Tạo tài khoản sinh viên trong một phút.</h1><div class="col" style="gap:12px;color:#D6E6F7"><div>1. Nhập mã sinh viên, họ tên, lớp và khóa</div><div>2. Đặt mật khẩu của riêng bạn</div><div>3. Vào ngay: nhận thông báo đúng lớp, đúng khóa và nhắc hạn chót</div></div>'
-   :'<h1>Biết hạn chót trước khi quá hạn, hỏi quy chế có trích dẫn, góp ý có người trả lời.</h1><div class="col" style="gap:10px;color:#D6E6F7"><div>Thông báo gửi đúng lớp, đúng khóa</div><div>Nhắc lịch riêng cho từng sinh viên</div><div>Góp ý nhạy cảm chuyển người xử lý ngay</div></div>';
-  var left='<main class="login"><section class="login-brand"><div class="row"><div class="logo" style="color:#fff">'+ic('bell')+'</div><div><div class="b" style="font-size:18px">Trợ lý sinh viên</div><div class="sm" style="color:#BFD3EA">Viện Đào tạo chất lượng cao</div></div></div>'
-   +'<div class="col" style="max-width:520px;gap:20px">'+brand+'</div>'
-   +'<div class="xs" style="color:#9DB6D3">Đề tài NCKH 2026–2027 · Trường Đại học Hàng hải Việt Nam · Dữ liệu trong bản thử là dữ liệu mẫu</div></section>';
-  if(reg)return left+'<section class="login-form"><form class="login-card card col" data-form="register" style="gap:14px;padding:28px;max-width:460px"><div><h2 style="font-size:26px">Đăng ký tài khoản</h2><div class="sm muted" style="margin-top:4px">Dành cho sinh viên. Cán bộ liên hệ quản trị để được cấp tài khoản.</div></div>'
+  var head='<main class="login lc"><div class="lc-in"><div class="lc-head"><div class="lc-logo"><img src="/logo.png" alt="Logo Trường Đại học Hàng hải Việt Nam" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'block\'"><svg class="ic" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M5 14a7 7 0 0 0 14 0"/></svg></div>'
+   +'<h1>Trường Đại học Hàng hải Việt Nam</h1><div class="sm">Trợ lý sinh viên · Viện Đào tạo chất lượng cao</div></div>';
+  var foot='<div class="xs lc-foot">Đề tài NCKH 2026–2027 · Dữ liệu trong bản thử là dữ liệu mẫu</div></div></main>';
+  if(reg)return head+'<form class="login-card card col" data-form="register" style="gap:14px;padding:28px;max-width:460px"><div><h2 style="font-size:26px">Đăng ký tài khoản</h2><div class="sm muted" style="margin-top:4px">Dành cho sinh viên. Cán bộ liên hệ quản trị để được cấp tài khoản.</div></div>'
    +'<div class="field"><label for="r-ma">Mã sinh viên</label><input id="r-ma" name="ma" type="text" autocomplete="username" autocapitalize="characters" placeholder="Ví dụ: 89012" required></div>'
    +'<div class="field"><label for="r-ten">Họ và tên</label><input id="r-ten" name="ten" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required></div>'
    +'<div class="row" style="flex-wrap:nowrap"><div class="field" style="flex:1;min-width:0"><label for="r-lop">Lớp</label><input id="r-lop" name="lop" type="text" placeholder="CNT66NC" autocapitalize="characters"></div><div class="field" style="flex:1;min-width:0"><label for="r-khoa">Khóa</label><input id="r-khoa" name="khoa" type="text" placeholder="K66" autocapitalize="characters"></div></div>'
@@ -316,8 +312,8 @@ function viewLogin(){var err=S.ui.loginErr,reg=!!S.ui.reg;
    +'<label class="row sm" style="gap:8px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" name="ok" required style="margin-top:3px">Tôi xác nhận thông tin trên là của mình và đồng ý nhận thông báo từ Viện.</label>'
    +(err?'<div class="err" role="alert">'+esc(err)+'</div>':'')
    +'<button class="btn" type="submit">Tạo tài khoản</button>'
-   +'<div class="sm">Đã có tài khoản? <button type="button" class="chip" data-act="to-login">Đăng nhập</button></div></form></section></main>';
-  return left+'<section class="login-form"><form class="login-card card col" data-form="login" style="gap:16px;padding:26px"><div><h2 style="font-size:24px">Đăng nhập</h2><div class="sm muted" style="margin-top:4px">Nhập mã và mật khẩu của bạn</div></div>'
+   +'<div class="sm">Đã có tài khoản? <button type="button" class="chip" data-act="to-login">Đăng nhập</button></div></form>'+foot;
+  return head+'<form class="login-card card col" data-form="login" style="gap:16px;padding:26px"><div><h2 style="font-size:24px">Đăng nhập</h2><div class="sm muted" style="margin-top:4px">Nhập mã và mật khẩu của bạn</div></div>'
   +'<div class="field"><label for="ma">Mã sinh viên hoặc mã cán bộ</label><input id="ma" name="ma" type="text" autocomplete="username" autocapitalize="characters" required></div>'
   +'<div class="field"><label for="mk">Mật khẩu</label><input id="mk" name="mk" type="password" autocomplete="current-password" required></div>'
   +'<div class="row between sm"><label class="row" style="gap:8px"><input type="checkbox" name="nho" id="nho" checked>Ghi nhớ đăng nhập</label><button type="button" class="chip" data-act="forgot">Quên mật khẩu?</button></div>'
@@ -325,7 +321,7 @@ function viewLogin(){var err=S.ui.loginErr,reg=!!S.ui.reg;
   +'<button class="btn" type="submit">Đăng nhập</button>'
   +'<div class="note"><b>Tài khoản thử</b> (mật khẩu 123456)<div class="row" style="margin-top:8px"><button type="button" class="chip" data-act="fill" data-ma="SV001">SV001 · sinh viên</button><button type="button" class="chip" data-act="fill" data-ma="CB01">CB01 · cán bộ</button><button type="button" class="chip" data-act="fill" data-ma="QT01">QT01 · quản trị</button></div></div>'
   +'<div class="sm">Chưa có tài khoản? <button type="button" class="chip" data-act="to-reg">Đăng ký</button></div>'
-  +'<div class="xs muted">Bản thử: dữ liệu là dữ liệu mẫu. Bản thật cần đăng nhập một lần (SSO) của Trường.</div></form></section></main>'}
+  +'<div class="xs muted">Bản thử: dữ liệu là dữ liệu mẫu. Bản thật cần đăng nhập một lần (SSO) của Trường.</div></form>'+foot}
 
 /* ---------- sinh viên ---------- */
 var SVTABS=[['bt','Bảng tin','bell'],['lich','Lịch','cal'],['tl','Trợ lý','chat'],['gy','Góp ý','pen']];
@@ -419,12 +415,16 @@ function updatePrev(){var t=$('#gy-text'),p=$('#gy-prev');if(!t||!p)return;var v
 
 /* ---------- cán bộ ---------- */
 function staffTabs(u){var t=[['tq','Tổng quan','grid'],['soan','Soạn thông báo','mail'],['gy','Quản lý góp ý','inbox'],['tri','Cơ sở tri thức','book']];if(u.vai_tro==='quan_tri')t.push(['he','Hệ thống','db']);return t}
+function menuHtml(tabs){var cur=tabs.filter(function(t){return t[0]===S.tab})[0]||tabs[0];
+  return '<div class="svm"><button class="svm-btn" data-act="menu" aria-haspopup="true" aria-expanded="'+(S.ui.menu?'true':'false')+'">'+ic('menu')+'<span>'+cur[1]+'</span>'+ic('chev').replace('class="ic"','class="ic chev"')+'</button>'
+   +(S.ui.menu?'<nav class="svm-panel" aria-label="Điều hướng chính">'+tabs.map(function(t){return '<button data-act="tab" data-tab="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2])+t[1]+'</button>'}).join('')+'</nav>':'')+'</div>'}
 function viewStaff(){var u=me(),tabs=staffTabs(u);if(!S.tab||!tabs.some(function(t){return t[0]===S.tab}))S.tab='tq';
   var body=S.tab==='tq'?cbTongQuan():S.tab==='soan'?cbSoan(u):S.tab==='gy'?cbGopY(u):S.tab==='tri'?cbTriThuc():cbHeThong();
-  return '<div class="cb"><nav class="cb-nav" aria-label="Điều hướng chính"><div class="brand" style="padding:0 10px 14px"><div class="b" style="font-size:17px">Trợ lý sinh viên</div><div class="xs" style="color:#BFD3EA">Trang cán bộ</div></div>'
-   +tabs.map(function(t){return '<button data-act="tab" data-tab="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2])+t[1]+'</button>'}).join('')
-   +'<div style="margin-top:auto" class="brand"><div class="xs" style="color:#BFD3EA;padding:0 10px 6px">'+esc(u.ho_ten)+'<br>'+esc(u.don_vi||'')+' · '+(u.vai_tro==='quan_tri'?'Quản trị':'Cán bộ')+'</div></div>'
-   +'<button data-act="logout">'+ic('out')+'Đăng xuất</button></nav><main class="cb-main">'+body+'</main></div>'}
+  var role=u.vai_tro==='quan_tri'?'Quản trị':'Cán bộ',ini=String(u.ho_ten||u.ma).trim().split(/\s+/).slice(-1)[0].charAt(0).toUpperCase();
+  return '<div class="sv"><header class="svh"><div class="svh-in"><div class="svh-brand"><span class="logo">'+ic('bell')+'</span><b>Trợ lý sinh viên · '+role+'</b></div>'
+   +menuHtml(tabs)
+   +'<div class="svh-user"><span class="nm">'+esc(u.ho_ten)+(u.don_vi?' · '+esc(u.don_vi):'')+'</span><span class="avatar" aria-hidden="true">'+esc(ini)+'</span><button class="sv-out" data-act="logout">Đăng xuất</button></div></div></header>'
+   +'<main class="sv-main wide">'+body+'</main></div>'}
 
 function cbTongQuan(){var sent=S.tb.filter(function(t){return t.trang_thai==='da_gui'});
   var rec=0,rd=0;sent.forEach(function(t){var r=recipients(t);rec+=r.length;r.forEach(function(x){if(isRead(t,x))rd++})});
