@@ -27,3 +27,6 @@ CREATE TABLE IF NOT EXISTS phien (token TEXT PRIMARY KEY, ma TEXT NOT NULL, het_
 -- Ví dụ truy vấn trực tiếp bằng SQL:
 --   SELECT id, json_extract(data,'$.ho_ten') AS ho_ten, json_extract(data,'$.vai_tro') AS vai_tro FROM nguoi_dung;
 --   SELECT json_extract(data,'$.chu_de') AS chu_de, COUNT(*) FROM gop_y GROUP BY 1;
+
+-- don_vi: ten, loai (phong|vien)
+CREATE TABLE IF NOT EXISTS don_vi (id TEXT PRIMARY KEY, data TEXT NOT NULL CHECK (json_valid(data)), updated_at TEXT NOT NULL);
