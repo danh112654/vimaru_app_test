@@ -24,6 +24,11 @@ SV001–SV004 sinh viên · CB01, CB02 cán bộ · QT01 quản trị (có tab "
 
 Xem CSDL bằng công cụ ngoài: mở `vimaru.db` bằng DB Browser for SQLite.
 
+## Đăng ký tài khoản
+Trang đăng nhập có nút Đăng ký: người dùng tự tạo tài khoản **sinh viên** (không tạo được cán bộ hay quản trị; chỉ quản trị thêm cán bộ ở tab Hệ thống).
+Muốn chỉ người có mã mời mới đăng ký được, đặt biến môi trường `REGISTER_CODE` (ví dụ `VIMARU26`) và gửi mã đó cho sinh viên.
+Một địa chỉ mạng được đăng ký tối đa 10 lần mỗi giờ.
+
 ## Phân quyền (kiểm tra ở máy chủ)
 - Sinh viên: chỉ đọc góp ý, hỏi đáp, đã đọc của chính mình; không ghi được thông báo, quy chế, người dùng.
 - Cán bộ: đọc/ghi thông báo, sự kiện, quy chế, góp ý, nhật ký; không sửa người dùng.

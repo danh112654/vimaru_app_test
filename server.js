@@ -74,7 +74,7 @@ function readFilter(col, user, codes, doc) {
 const clean = (col, d) => { if (col === 'nguoi_dung') { const { mk_hash, ...r } = d; return r; } return d; };
 
 // ---- Phiên đăng nhập, giới hạn thử mật khẩu ----
-const fails = new Map();
+const fails = new Map(), regs = new Map();
 const sessionOf = async req => {
   const m = /(?:^|;\s*)vm_sid=([a-f0-9]+)/.exec(req.headers.cookie || ''); if (!m) return null;
   const r = await store.sessGet(m[1]);
@@ -107,6 +107,33 @@ const server = http.createServer(async (req, res) => {
       const token = crypto.randomBytes(24).toString('hex');
       await store.sessPut(token, id, Date.now() + 7 * 864e5);
       return json(res, 200, { id }, { 'Set-Cookie': `vm_sid=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${7 * 86400}${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}` });
+    }
+    if (p === '/api/config') return json(res, 200, { needCode: !!process.env.REGISTER_CODE });
+    if (p === '/api/register' && req.method === 'POST') {
+      const ip = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress;
+      const r = regs.get(ip) || { n: 0, t: Date.now() };
+      if (Date.now() - r.t > 36e5) { r.n = 0; r.t = Date.now(); }
+      if (r.n >= 10) return json(res, 429, { error: 'Đăng ký quá nhiều lần, hãy thử lại sau.' });
+      const b = await body(req);
+      const ma = String(b.ma || '').trim().toUpperCase(), ten = String(b.ho_ten || '').trim().replace(/\s+/g, ' '), mk = String(b.mk || '');
+      if (process.env.REGISTER_CODE && String(b.ma_moi || '').trim() !== process.env.REGISTER_CODE) return json(res, 403, { error: 'Mã mời chưa đúng.' });
+      if (!/^[A-Z0-9]{3,20}$/.test(ma)) return json(res, 400, { error: 'Mã chỉ gồm chữ và số, từ 3 đến 20 ký tự.' });
+      if (ten.length < 2 || ten.length > 80) return json(res, 400, { error: 'Họ tên từ 2 đến 80 ký tự.' });
+      if (mk.length < 6 || mk.length > 100) return json(res, 400, { error: 'Mật khẩu cần ít nhất 6 ký tự.' });
+      if (await store.get('nguoi_dung', ma)) { regs.set(ip, { n: r.n + 1, t: r.t }); return json(res, 409, { error: 'Mã này đã có tài khoản. Hãy đăng nhập hoặc nhờ quản trị đặt lại mật khẩu.' }); }
+      const lim = (v, n) => (v ? String(v).trim().slice(0, n) : null) || null;
+      const email = lim(b.email, 80);
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(res, 400, { error: 'Email chưa đúng định dạng.' });
+      const doc = { ma, ho_ten: ten, vai_tro: 'sinh_vien', lop: lim(b.lop, 30)?.toUpperCase() || null, khoa: lim(b.khoa, 30)?.toUpperCase() || null, email, don_vi: 'Viện ĐTCLC',
+        mk_hash: crypto.createHash('sha256').update(ma + ':' + mk).digest('hex'), gio_yen_lang: { bat: false, tu: '22:00', den: '06:00' } };
+      const now = new Date().toISOString();
+      await store.put('nguoi_dung', ma, doc, now);
+      await store.put('nhat_ky', 'nk_' + Date.now().toString(36) + crypto.randomBytes(2).toString('hex'), { ma, ho_ten: ten, hanh_dong: 'Tự đăng ký tài khoản', doi_tuong: ma, luc: now }, now);
+      regs.set(ip, { n: r.n + 1, t: r.t });
+      const token = crypto.randomBytes(24).toString('hex');
+      await store.sessPut(token, ma, Date.now() + 7 * 864e5);
+      broadcast('nguoi_dung'); broadcast('nhat_ky');
+      return json(res, 200, { id: ma }, { 'Set-Cookie': `vm_sid=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${7 * 86400}${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}` });
     }
     if (p === '/api/logout' && req.method === 'POST') {
       const s = await sessionOf(req); if (s) await store.sessDel(s.token);
